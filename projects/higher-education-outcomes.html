@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261113-capstone">
+<link rel="stylesheet" href="../styles.css?v=20261208-capstone">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
 </div>
 <header class="case-header">
 <div class="case-meta">
-<span class="kicker">Capstone · Fall 2026 · poster stage</span>
+<span class="kicker">Capstone · Fall 2026 · final poster</span>
 <span class="reading-time">5 min read</span>
 </div>
 <h1>Higher Education Outcomes Analysis</h1>
@@ -55,6 +55,7 @@
 <div class="tags">R · SQL (SQLite) · Python</div>
 <div class="resource-strip">
 <a class="btn dark" href="#models">See model comparison ↓</a>
+<a class="btn" href="#poster">See final poster ↓</a>
 <a class="btn" href="#validation">See SQL validation ↓</a>
 <a class="btn" href="#findings">See regression findings ↓</a>
 </div>
@@ -66,6 +67,7 @@
 <a href="#data">Data and sample</a>
 <a href="#contribution">My contribution</a>
 <a href="#models">Model comparison</a>
+<a href="#poster">Final poster</a>
 <a href="#findings">Regression and PCA findings</a>
 <a href="#validation">SQL validation & sample checks</a>
 <a href="#scope">Interpretation and next steps</a>
@@ -153,13 +155,26 @@
 </tbody>
 </table>
 </div>
-<p>Random Forest had a higher R² than Linear Regression in 9 of 10 folds for completion and 10 of 10 folds for earnings, so the gain is not an artifact of one lucky split. Test sets held 324 and 390 institutions.</p>
+<p>Random Forest had a higher R² than Linear Regression in 9 of 10 folds for completion and in all 10 folds for earnings. Test sets held 324 and 390 institutions.</p>
 <h3>What drives each outcome</h3>
 <p>For completion, the regression and Random Forest ranked predictors in the same order: cost of attendance first, then Pell Grant share. For earnings, Random Forest ranked completion rate and median debt highest, while the two methods disagreed on cost. Cost is correlated with completion rate (r = 0.61) and median debt (r = 0.56), which likely explains why its rank shifts between methods.</p>
 </section>
+<section class="case-section" id="poster" aria-labelledby="poster-title">
+<h2 id="poster-title">Final poster</h2>
+<p>The final DATS 4001 poster summarizes the question, methods, model comparison, predictor rankings, and limitations.</p>
+<div class="gallery">
+<figure>
+<a class="chart-link" href="../assets/capstone-poster.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open poster at full size">
+<img src="../assets/capstone-poster.jpg" width="2000" height="1500" alt="Capstone poster titled Understanding College Outcomes: Completion, Cost, and Post-Graduation Earnings, with model comparison charts, regression tables, and predictor rank plots" loading="lazy" decoding="async">
+<span class="chart-hint">Open full size ↗</span>
+</a>
+<figcaption>Final capstone poster, Fall 2026. Advisor: Angelica M. Walker, PhD.</figcaption>
+</figure>
+</div>
+</section>
 <section class="case-section" id="findings" aria-labelledby="findings-title">
 <h2 id="findings-title">Regression and PCA findings</h2>
-<p>Cost of attendance was positively associated with completion and earnings; Pell Grant participation was negatively associated with both, conditional on the other included predictors. Completion R² was 0.4834 and earnings R² was 0.5053, so each model accounted for roughly half of the variation in its outcome. These describe in-sample fit, not held-out prediction.</p>
+<p>Cost of attendance was positively associated with completion and earnings; Pell Grant participation was negatively associated with both, conditional on the other included predictors. In the full-sample regressions, each $10,000 in cost went with 4.4 more points of completion and $3,364 more in median earnings, and each 10-point rise in Pell share went with 3.0 fewer points of completion and $1,568 less in earnings. A 10-point higher completion rate went with $2,205 more in earnings. Completion R² was 0.4834 and earnings R² was 0.5053, so each model accounted for roughly half of the variation in its outcome. These are in-sample values from the full-sample regressions.</p>
 <figure class="spec-toggle" data-spec-toggle data-active="with">
 <div class="spec-head">
 <span class="kicker">Completion model · two specifications</span>
@@ -196,7 +211,7 @@
 </dl>
 <p class="spec-detail" data-spec-detail aria-live="polite" hidden>
 </p>
-<figcaption>Bars are scaled to the 6,273 audited institution records. The two models use different samples, so this is not a controlled comparison.</figcaption>
+<figcaption>Bars are scaled to the 6,273 audited institution records. The two models use different samples, so their R² values are not directly comparable.</figcaption>
 </figure>
 <p>Adjusted completion R² was 0.4815 with admission rate and 0.4082 without it. Lasso, a method that drops predictors adding little to the model, retained all predictor terms at the minimum-error penalty. In PCA, which condenses the four predictors into a few summary dimensions, PC1 contrasted cost with admission rates and Pell participation; PC2 was dominated by enrollment. Institution types overlap in the plot.</p>
 <div class="gallery">
@@ -279,11 +294,11 @@
 </tbody>
 </table>
 </div>
-<p>The 6,273 records have no duplicate UNITIDs. For all four samples, the set of UNITIDs exported from R is exactly the same as the set selected in SQL, not just the same count. The script writes the result to a CSV so the check can be rerun whenever the source file is refreshed.</p>
+<p>The 6,273 records have no duplicate UNITIDs. For all four samples, the UNITIDs exported from R match the UNITIDs selected in SQL one for one. The script writes the result to a CSV so the check can be rerun whenever the source file is refreshed.</p>
 </section>
 <section class="case-section" id="scope" aria-labelledby="scope-title">
 <h2 id="scope-title">Interpretation and next steps</h2>
-<p>These are institution-level associations, not causal effects or estimates for individual students. Expensive schools may simply enroll students who would do well anywhere. Only four-year institutions are covered, and missing data limit generalization. The poster will be presented on December 10, and the final report is due December 15.</p>
+<p>These are institution-level associations. They do not show cause and effect and do not describe individual students. Expensive schools may simply enroll students who would do well anywhere, and student ability is not controlled. Cost is the published sticker price before financial aid. Only four-year institutions are covered, with just 52 for-profit schools in the completion sample, and outcomes and predictors come from different years. Next steps would be using net price, adding two-year colleges, and imputing missing values so fewer schools are dropped.</p>
 <p class="case-note">The source repository remains private; selected methods and aggregate results are summarized here.</p>
 </section>
 <details class="case-section workflow-details" id="workflow">
@@ -309,6 +324,7 @@
 <section class="case-section" id="materials">
 <h2>Materials</h2>
 <div class="material-links">
+<a class="btn" href="../assets/capstone-poster.jpg">View the final poster ↗</a>
 <a class="btn" href="mailto:hamtaeyi0416@gmail.com?subject=Higher%20Education%20project%20details">Ask about the analysis and model comparison ↗</a>
 </div>
 </section>
@@ -319,6 +335,7 @@
 <a href="#data">Data and sample</a>
 <a href="#contribution">My contribution</a>
 <a href="#models">Model comparison</a>
+<a href="#poster">Final poster</a>
 <a href="#findings">Regression and PCA findings</a>
 <a href="#validation">SQL validation & sample checks</a>
 <a href="#scope">Interpretation and next steps</a>
@@ -350,7 +367,7 @@
 </div>
 </footer>
 </div>
-<script src="../script.js?v=20261113-capstone" defer>
+<script src="../script.js?v=20261208-capstone" defer>
 </script>
 </body>
 </html>
