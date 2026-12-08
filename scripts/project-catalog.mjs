@@ -4,7 +4,7 @@ export const catalog = {
     shortTitle: 'Higher Education Outcomes',
     category: 'Education analytics',
     date: 'Fall 2026',
-    status: 'In progress',
+    status: 'Completed',
     image: 'capstone-validation.svg',
     description: 'Comparing Linear Regression, Lasso, and Random Forest on College Scorecard data, with every R sample checked against SQLite.',
     proof: 'Random Forest test R² 0.54 vs 0.47 (completion)',
@@ -13,7 +13,7 @@ export const catalog = {
     tools: 'R · SQL (SQLite) · Python',
     featured: true,
     readingTime: '5 min read',
-    resources: [['See model comparison', '#models'], ['See SQL validation', '#validation'], ['See regression findings', '#findings']],
+    resources: [['See model comparison', '#models'], ['See final poster', '#poster'], ['See SQL validation', '#validation'], ['See regression findings', '#findings']],
     workflow: [
       ['Analyze in R', 'Clean selected fields and examine completion and earnings with regression, Lasso, and PCA.'],
       ['Audit in SQL', 'Use Python to load selected fields into SQLite, check identifiers, and compare each sample with the UNITIDs exported from R.'],
