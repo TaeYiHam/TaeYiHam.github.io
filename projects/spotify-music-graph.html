@@ -38,17 +38,10 @@
 <main id="main" class="case-page">
 <div class="case-toolbar">
 <a href="../index.html#work">← Selected work</a>
-<div class="utility-actions">
-<button type="button" data-copy-link hidden>Copy project link</button>
-<button type="button" id="print-case">Print / Save PDF</button>
-</div>
-<span class="sr-only" id="copy-status" role="status" aria-live="polite">
-</span>
 </div>
 <header class="case-header">
 <div class="case-meta">
 <span class="kicker">Team project · Spring 2026</span>
-<span class="reading-time">3 min read</span>
 </div>
 <h1>Spotify Music Graph Analysis</h1>
 <p class="summary">Transforming music records into a Neo4j graph database to explore relationships among tracks, artists, albums, and genres with Cypher, its query language.</p>
@@ -66,7 +59,6 @@
 <a href="#question">The question</a>
 <a href="#model">From records to relationships</a>
 <a href="#scope">Documentation and limits</a>
-<a href="#workflow">Analysis workflow</a>
 <a href="#materials">Materials</a>
 </nav>
 </details>
@@ -129,26 +121,6 @@ ORDER BY avg_popularity DESC;</code>
 <h2 id="scope-title">Documentation and limits</h2>
 <p>The repository preserves the original presentation and Cypher queries transcribed from screenshots. The original Python scripts and CSV files are unavailable, so the full pipeline cannot be rerun from this repository. The runtimes were measured on the project dataset only.</p>
 </section>
-<details class="case-section workflow-details" id="workflow">
-<summary>
-<h2>Analysis workflow</h2>
-<span>View the three steps</span>
-</summary>
-<ol class="workflow">
-<li>
-<strong>Prepare</strong>
-<span>Handle duplicate track IDs and split records with multiple artists.</span>
-</li>
-<li>
-<strong>Model</strong>
-<span>Organize four entity types and define their relationships in Neo4j.</span>
-</li>
-<li>
-<strong>Query</strong>
-<span>Explore seven query tasks and document repeated runtime trials.</span>
-</li>
-</ol>
-</details>
 <section class="case-section" id="materials">
 <h2>Materials</h2>
 <div class="material-links">
@@ -165,7 +137,6 @@ ORDER BY avg_popularity DESC;</code>
 <a href="#question">The question</a>
 <a href="#model">From records to relationships</a>
 <a href="#scope">Documentation and limits</a>
-<a href="#workflow">Analysis workflow</a>
 <a href="#materials">Materials</a>
 </nav>
 </div>
@@ -188,7 +159,6 @@ ORDER BY avg_popularity DESC;</code>
 </main>
 <footer>
 <div class="footer-bottom">
-<a href="mailto:hamtaeyi0416@gmail.com">Discuss this project ↗</a>
 <a href="#main">Back to top ↑</a>
 </div>
 </footer>
