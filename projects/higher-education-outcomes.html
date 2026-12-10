@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1eb">
 <title>Higher Education Outcomes Analysis | Tae Yi Ham</title>
-<meta name="description" content="A College Scorecard capstone that compares Linear Regression, Lasso, and Random Forest for college completion and earnings, with every R sample checked against SQLite.">
+<meta name="description" content="My DATS 4001 capstone. I compared Linear Regression, Lasso, and Random Forest on college completion and earnings, and checked every R sample against a SQLite copy of the data.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://taeyiham.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261208-capstone">
+<link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -70,8 +70,8 @@
 <div class="case-layout">
 <article>
 <aside class="reading-note" aria-label="Project takeaway">
-<span class="kicker">At a glance</span>
-<p>Random Forest predicted both outcomes better than the linear models on held-out schools: test R² 0.54 vs 0.47 for completion and 0.60 vs 0.50 for earnings. Linear regression is still used to read the direction of each relationship.</p>
+<span class="kicker">Main result</span>
+<p>Random Forest predicted both outcomes better than the linear models on schools it had not seen. Test R² was 0.54 vs 0.47 for completion and 0.60 vs 0.50 for earnings. I still used the linear models to see which direction each predictor pushes.</p>
 </aside>
 <dl class="evidence">
 <div>
@@ -93,18 +93,18 @@
 </section>
 <section class="case-section" id="data" aria-labelledby="data-title">
 <h2 id="data-title">Data and sample</h2>
-<p>The audited source snapshot contains 6,273 institution records. Suppressed and non-numeric entries were treated as missing. Complete-case counts, meaning institutions with no missing values in a model’s fields, vary: 1,618 for the completion model, 2,138 for the model excluding admission rate, 1,949 for earnings, and 1,727 for PCA. The saved SQL missingness output reports admission rate missing for 69.55% of the source.</p>
+<p>The College Scorecard file has 6,273 institutions. Suppressed and non-numeric values count as missing. Each model only uses schools with no missing values in its columns, so the sample sizes differ: 1,618 for completion, 2,138 for completion without admission rate, 1,949 for earnings, and 1,727 for PCA. Admission rate is missing for 69.55% of schools.</p>
 </section>
 <section class="case-section" id="contribution" aria-labelledby="contribution-title">
 <h2 id="contribution-title">My contribution</h2>
-<p>Prepared institution-level College Scorecard data, assessed missingness, estimated completion and earnings regressions, compared samples with and without admission rate, applied 10-fold cross-validated Lasso, and performed standardized PCA. Compared Linear Regression, Lasso, and Random Forest on a shared train/test split and shared cross-validation folds. Built a Python-to-SQLite check that confirms each R sample contains the expected institutions.</p>
+<p>I cleaned the College Scorecard data and looked at what was missing. I ran regressions for completion and earnings, with and without admission rate, then a 10-fold cross-validated Lasso and a PCA. I also compared Linear Regression, Lasso, and Random Forest on the same train/test split and folds, and wrote a Python script that loads the data into SQLite to check that each R sample has the schools I expected.</p>
 </section>
 <section class="case-section" id="models" aria-labelledby="models-title">
 <h2 id="models-title">Model comparison</h2>
-<p>Linear Regression, Lasso, and Random Forest (1,000 trees) were fit on the same 80/20 train/test split and evaluated on the same 10 cross-validation folds (seed 4001). The completion model uses admission rate, cost, Pell Grant share, enrollment, and institution type. The earnings model uses completion rate, cost, Pell Grant share, median debt, and institution type.</p>
+<p>I fit all three models on the same 80/20 train/test split and scored them on the same 10 cross-validation folds (seed 4001). Random Forest used 1,000 trees. The completion model uses admission rate, cost, Pell Grant share, enrollment, and institution type. The earnings model uses completion rate, cost, Pell Grant share, median debt, and institution type.</p>
 <div class="table-scroll" tabindex="0" aria-label="Model comparison">
 <table class="evidence-table">
-<caption>Held-out performance · R² on the test set and averaged across 10 folds</caption>
+<caption>R² on the test set and averaged over 10 folds</caption>
 <thead>
 <tr>
 <th scope="col">Model</th>
@@ -147,13 +147,13 @@
 </tbody>
 </table>
 </div>
-<p>Random Forest had a higher R² than Linear Regression in 9 of 10 folds for completion and in all 10 folds for earnings. Test sets held 324 and 390 institutions.</p>
+<p>Random Forest beat Linear Regression in 9 of 10 folds for completion and in all 10 for earnings. The test sets had 324 and 390 schools.</p>
 <h3>What drives each outcome</h3>
-<p>For completion, the regression and Random Forest ranked predictors in the same order: cost of attendance first, then Pell Grant share. For earnings, Random Forest ranked completion rate and median debt highest, while the two methods disagreed on cost. Cost is correlated with completion rate (r = 0.61) and median debt (r = 0.56), which likely explains why its rank shifts between methods.</p>
+<p>For completion, the regression and Random Forest both put cost first and Pell Grant share second. For earnings, Random Forest ranked completion rate and median debt highest, and the two methods disagreed on cost. Cost is correlated with completion rate (r = 0.61) and median debt (r = 0.56), which probably explains why its rank moves.</p>
 </section>
 <section class="case-section" id="poster" aria-labelledby="poster-title">
 <h2 id="poster-title">Final poster</h2>
-<p>The final DATS 4001 poster summarizes the question, methods, model comparison, predictor rankings, and limitations.</p>
+<p>The final DATS 4001 poster covers the question, methods, model comparison, predictor rankings, and limits.</p>
 <div class="gallery">
 <figure>
 <a class="chart-link" href="../assets/capstone-poster.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open poster at full size">
@@ -166,7 +166,7 @@
 </section>
 <section class="case-section" id="findings" aria-labelledby="findings-title">
 <h2 id="findings-title">Regression and PCA findings</h2>
-<p>Cost of attendance was positively associated with completion and earnings; Pell Grant participation was negatively associated with both, conditional on the other included predictors. In the full-sample regressions, each $10,000 in cost went with 4.4 more points of completion and $3,364 more in median earnings, and each 10-point rise in Pell share went with 3.0 fewer points of completion and $1,568 less in earnings. A 10-point higher completion rate went with $2,205 more in earnings. Completion R² was 0.4834 and earnings R² was 0.5053, so each model accounted for roughly half of the variation in its outcome. These are in-sample values from the full-sample regressions.</p>
+<p>In the full-sample regressions, higher cost went with higher completion and earnings, and a higher Pell Grant share went with lower completion and earnings, holding the other predictors fixed. Each $10,000 in cost went with 4.4 more points of completion and $3,364 more in median earnings. Each 10-point rise in Pell share went with 3.0 fewer points of completion and $1,568 less in earnings. A 10-point higher completion rate went with $2,205 more in earnings. R² was 0.4834 for completion and 0.5053 for earnings, so each model explains about half of the variation. These are in-sample numbers.</p>
 <figure class="spec-toggle" data-spec-toggle data-active="with">
 <div class="spec-head">
 <span class="kicker">Completion model · two specifications</span>
@@ -203,16 +203,16 @@
 </dl>
 <p class="spec-detail" data-spec-detail aria-live="polite" hidden>
 </p>
-<figcaption>Bars are scaled to the 6,273 audited institution records. The two models use different samples, so their R² values are not directly comparable.</figcaption>
+<figcaption>Bars show sample size out of 6,273 schools. The two models use different samples, so the R² values are not directly comparable.</figcaption>
 </figure>
-<p>Adjusted completion R² was 0.4815 with admission rate and 0.4082 without it. Lasso, a method that drops predictors adding little to the model, retained all predictor terms at the minimum-error penalty. In PCA, which condenses the four predictors into a few summary dimensions, PC1 contrasted cost with admission rates and Pell participation; PC2 was dominated by enrollment. Institution types overlap in the plot.</p>
+<p>Adjusted R² for completion was 0.4815 with admission rate and 0.4082 without it. Lasso shrinks weak predictors toward zero, but at the lowest-error penalty it kept all of them. PCA reduces the four predictors to two main directions. PC1 mostly contrasts cost with admission rate and Pell share, and PC2 is mostly enrollment. The institution types overlap in the plot.</p>
 <div class="gallery">
 <figure>
 <a class="chart-link" href="../assets/capstone-pca.png" target="_blank" rel="noopener noreferrer" aria-label="Open chart at full size">
 <img src="../assets/capstone-pca.png" width="1344" height="960" alt="PCA of 1,727 institutions with PC1 explaining 43.5 percent and PC2 explaining 26.8 percent of standardized predictor variance" loading="lazy" decoding="async">
 <span class="chart-hint">Open full size ↗</span>
 </a>
-<figcaption>Original capstone figure. The four predictors are admission rate, cost of attendance, Pell participation, and enrollment.</figcaption>
+<figcaption>Capstone figure. The four predictors are admission rate, cost of attendance, Pell share, and enrollment.</figcaption>
 </figure>
 </div>
 <div class="table-scroll" tabindex="0" aria-label="Model evidence summary">
@@ -251,10 +251,10 @@
 </section>
 <section class="case-section" id="validation" aria-labelledby="validation-title">
 <h2 id="validation-title">SQL validation & sample checks</h2>
-<p>Before reading any model result, I check that each R sample contains the institutions I expect. Python treats suppressed and non-numeric values as missing (the same rule used in R), loads the selected College Scorecard fields into an in-memory SQLite database, and rebuilds each sample with SQL.</p>
+<p>Before looking at any model result, I check that each R sample has the schools I expect. A Python script marks suppressed and non-numeric values as missing, the same rule I used in R, loads the columns I selected into an in-memory SQLite database, and rebuilds each sample with SQL.</p>
 <div class="table-scroll" tabindex="0" aria-label="SQL sample-count comparison">
 <table class="evidence-table">
-<caption>Four analysis samples · SQL output and reported R counts</caption>
+<caption>SQL counts vs. R counts for the four samples</caption>
 <thead>
 <tr>
 <th scope="col">Analysis sample</th>
@@ -286,18 +286,18 @@
 </tbody>
 </table>
 </div>
-<p>The 6,273 records have no duplicate UNITIDs. For all four samples, the UNITIDs exported from R match the UNITIDs selected in SQL one for one. The script writes the result to a CSV so the check can be rerun whenever the source file is refreshed.</p>
+<p>There are no duplicate UNITIDs among the 6,273 records. For all four samples, the UNITIDs I exported from R match the ones SQL selects, one for one. The script saves the result to a CSV so I can rerun the check if the source file changes.</p>
 </section>
 <section class="case-section" id="scope" aria-labelledby="scope-title">
 <h2 id="scope-title">Interpretation and next steps</h2>
-<p>These are institution-level associations. They do not show cause and effect and do not describe individual students. Expensive schools may simply enroll students who would do well anywhere, and student ability is not controlled. Cost is the published sticker price before financial aid. Only four-year institutions are covered, with just 52 for-profit schools in the completion sample, and outcomes and predictors come from different years. Next steps would be using net price, adding two-year colleges, and imputing missing values so fewer schools are dropped.</p>
-<p class="case-note">The source repository remains private; selected methods and aggregate results are summarized here.</p>
+<p>This only shows how school-level numbers move together. It does not show that cost causes anything, and it says nothing about individual students. Expensive schools may just enroll students who would do well anywhere, and I did not control for student ability. Cost is the sticker price before financial aid. The data covers four-year schools only, with just 52 for-profit schools in the completion sample, and the outcomes and predictors come from different years. If I did this again I would use net price, add two-year colleges, and impute missing values so fewer schools get dropped.</p>
+<p class="case-note">The code repository is private. This page summarizes the methods and results.</p>
 </section>
 <section class="case-section" id="materials">
 <h2>Materials</h2>
 <div class="material-links">
 <a class="btn" href="../assets/capstone-poster.jpg">View the final poster ↗</a>
-<a class="btn" href="mailto:hamtaeyi0416@gmail.com?subject=Higher%20Education%20project%20details">Ask about the analysis and model comparison ↗</a>
+<a class="btn" href="mailto:hamtaeyi0416@gmail.com?subject=Higher%20Education%20project%20details">Email me about this project ↗</a>
 </div>
 </section>
 </article>
@@ -337,7 +337,7 @@
 </div>
 </footer>
 </div>
-<script src="../script.js?v=20261208-capstone" defer>
+<script src="../script.js" defer>
 </script>
 </body>
 </html>
