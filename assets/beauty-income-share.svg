@@ -4,7 +4,7 @@
   <rect width="900" height="560" fill="#fcfbf7"/>
   <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#19201c">
     <text x="72" y="38" font-size="12" font-weight="700" letter-spacing="2" fill="#315f55">GLOBAL BEAUTY SPENDING · 50 COUNTRIES · 2023</text>
-    <text x="72" y="74" font-size="26" font-weight="700" letter-spacing="-.5">Richer markets spend a smaller share of income.</text>
+    <text x="72" y="74" font-size="26" font-weight="700" letter-spacing="-.5">Beauty spending as a share of income</text>
     <g stroke="#d4d8ce">
     <path d="M72 490H860"/><path d="M72 414H860"/><path d="M72 338H860"/><path d="M72 262H860"/><path d="M72 186H860"/><path d="M72 110H860"/>
     </g>
