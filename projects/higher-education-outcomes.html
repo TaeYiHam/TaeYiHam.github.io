@@ -38,17 +38,10 @@
 <main id="main" class="case-page">
 <div class="case-toolbar">
 <a href="../index.html#work">← Selected work</a>
-<div class="utility-actions">
-<button type="button" data-copy-link hidden>Copy project link</button>
-<button type="button" id="print-case">Print / Save PDF</button>
-</div>
-<span class="sr-only" id="copy-status" role="status" aria-live="polite">
-</span>
 </div>
 <header class="case-header">
 <div class="case-meta">
 <span class="kicker">Capstone · Fall 2026 · final poster</span>
-<span class="reading-time">5 min read</span>
 </div>
 <h1>Higher Education Outcomes Analysis</h1>
 <p class="summary">A College Scorecard capstone that compares Linear Regression, Lasso, and Random Forest for college completion and earnings, with every R sample checked against SQLite.</p>
@@ -71,7 +64,6 @@
 <a href="#findings">Regression and PCA findings</a>
 <a href="#validation">SQL validation & sample checks</a>
 <a href="#scope">Interpretation and next steps</a>
-<a href="#workflow">Analysis workflow</a>
 <a href="#materials">Materials</a>
 </nav>
 </details>
@@ -301,26 +293,6 @@
 <p>These are institution-level associations. They do not show cause and effect and do not describe individual students. Expensive schools may simply enroll students who would do well anywhere, and student ability is not controlled. Cost is the published sticker price before financial aid. Only four-year institutions are covered, with just 52 for-profit schools in the completion sample, and outcomes and predictors come from different years. Next steps would be using net price, adding two-year colleges, and imputing missing values so fewer schools are dropped.</p>
 <p class="case-note">The source repository remains private; selected methods and aggregate results are summarized here.</p>
 </section>
-<details class="case-section workflow-details" id="workflow">
-<summary>
-<h2>Analysis workflow</h2>
-<span>View the three steps</span>
-</summary>
-<ol class="workflow">
-<li>
-<strong>Analyze in R</strong>
-<span>Clean selected fields and examine completion and earnings with regression, Lasso, and PCA.</span>
-</li>
-<li>
-<strong>Audit in SQL</strong>
-<span>Use Python to load selected fields into SQLite, check identifiers, and compare each sample with the UNITIDs exported from R.</span>
-</li>
-<li>
-<strong>Compare models</strong>
-<span>Fit Linear Regression, Lasso, and Random Forest on the same 80/20 split and the same 10 folds, then compare test and cross-validated R².</span>
-</li>
-</ol>
-</details>
 <section class="case-section" id="materials">
 <h2>Materials</h2>
 <div class="material-links">
@@ -339,7 +311,6 @@
 <a href="#findings">Regression and PCA findings</a>
 <a href="#validation">SQL validation & sample checks</a>
 <a href="#scope">Interpretation and next steps</a>
-<a href="#workflow">Analysis workflow</a>
 <a href="#materials">Materials</a>
 </nav>
 </div>
@@ -362,7 +333,6 @@
 </main>
 <footer>
 <div class="footer-bottom">
-<a href="mailto:hamtaeyi0416@gmail.com">Discuss this project ↗</a>
 <a href="#main">Back to top ↑</a>
 </div>
 </footer>
