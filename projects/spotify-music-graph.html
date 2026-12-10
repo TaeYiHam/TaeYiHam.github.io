@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1eb">
 <title>Spotify Music Graph Analysis | Tae Yi Ham</title>
-<meta name="description" content="Transforming music records into a Neo4j graph database to explore relationships among tracks, artists, albums, and genres with Cypher, its query language.">
+<meta name="description" content="A group project where we loaded Spotify track data into a Neo4j graph database and queried the links between tracks, artists, albums, and genres with Cypher.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://taeyiham.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261208-capstone">
+<link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 <article>
 <aside class="reading-note" aria-label="Project takeaway">
 <span class="kicker">At a glance</span>
-<p>The project demonstrates data preparation, relationship modeling, and query analysis. I led most of the data preparation in Python.</p>
+<p>I led most of the data preparation in Python.</p>
 </aside>
 <dl class="evidence">
 <div>
@@ -88,14 +88,14 @@
 </section>
 <section class="case-section" id="findings" aria-labelledby="findings-title">
 <h2 id="findings-title">Queries and evidence</h2>
-<p>Queries explored popular tracks, title keywords, specific artists, upbeat/happy tracks, average popularity by genre, and top-genre counts. Repeating each query ten times documented runtime under the project setup.</p>
+<p>The queries looked for popular tracks, title keywords, one artist, upbeat and happy tracks, average popularity by genre, and track counts for the top genres. We ran each query ten times and recorded the runtimes.</p>
 <div class="gallery">
 <figure>
 <a class="chart-link" href="../assets/project-visual-3.svg" target="_blank" rel="noopener noreferrer" aria-label="Open chart at full size">
 <img src="../assets/project-visual-3.svg" alt="Seven Cypher query tasks and average runtimes from ten trials each" loading="lazy" decoding="async">
 <span class="chart-hint">Open full size ↗</span>
 </a>
-<figcaption>Tasks and runtimes documented in the original team presentation.</figcaption>
+<figcaption>Tasks and runtimes from our team presentation.</figcaption>
 </figure>
 </div>
 </section>
@@ -105,7 +105,7 @@
 </section>
 <section class="case-section" id="model" aria-labelledby="model-title">
 <h2 id="model-title">From records to relationships</h2>
-<p>Duplicate track IDs and multiple artists in one field required preparation before import. Tracks, artists, albums, and genres became separate entities connected by PERFORMED_BY, BELONGS_TO, and HAS_GENRE relationships.</p>
+<p>The data had duplicate track IDs and several artists in one field, so those needed fixing before import. After that, tracks, artists, albums, and genres became separate nodes connected by PERFORMED_BY, BELONGS_TO, and HAS_GENRE.</p>
 <details class="code-evidence">
 <summary>Inspect a documented Cypher query</summary>
 <pre>
@@ -114,12 +114,12 @@ RETURN g.name AS genre_name,
        AVG(t.popularity) AS avg_popularity
 ORDER BY avg_popularity DESC;</code>
 </pre>
-<p class="case-note">Task 6, transcribed from the original presentation and preserved in the public query file. This example groups track popularity by linked genre; it does not measure listening demand.</p>
+<p class="case-note">Task 6, copied from our presentation into the query file. It averages track popularity by genre.</p>
 </details>
 </section>
 <section class="case-section" id="scope" aria-labelledby="scope-title">
 <h2 id="scope-title">Documentation and limits</h2>
-<p>The repository preserves the original presentation and Cypher queries transcribed from screenshots. The original Python scripts and CSV files are unavailable, so the full pipeline cannot be rerun from this repository. The runtimes were measured on the project dataset only.</p>
+<p>The repository has our original presentation and the Cypher queries, which I retyped from screenshots in it. I no longer have the Python scripts and CSV files, so the full pipeline can't be rerun from the repository.</p>
 </section>
 <section class="case-section" id="materials">
 <h2>Materials</h2>
@@ -163,7 +163,7 @@ ORDER BY avg_popularity DESC;</code>
 </div>
 </footer>
 </div>
-<script src="../script.js?v=20261208-capstone" defer>
+<script src="../script.js" defer>
 </script>
 </body>
 </html>
