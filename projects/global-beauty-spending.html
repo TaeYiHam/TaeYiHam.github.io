@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1eb">
 <title>Global Beauty Spending Analysis | Tae Yi Ham</title>
-<meta name="description" content="An R Shiny project exploring beauty spending, economic development, and gender-related indicators across 50 countries.">
+<meta name="description" content="An R Shiny project that compares beauty spending with income and gender-related indicators across 50 countries.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://taeyiham.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261208-capstone">
+<link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
 <article>
 <aside class="reading-note" aria-label="Project takeaway">
 <span class="kicker">At a glance</span>
-<p>Spending per person and spending as a share of household income give different views of a market. Compare both before choosing markets for closer research.</p>
+<p>Spending per person and spending as a share of household income tell different stories, so the dashboard shows both.</p>
 </aside>
 <dl class="evidence">
 <div>
@@ -85,24 +85,24 @@
 </dl>
 <section class="case-section" id="contribution" aria-labelledby="contribution-title">
 <h2 id="contribution-title">My contribution</h2>
-<p>Integrated country-level socioeconomic indicators and beauty-spending estimates. Built an R Shiny dashboard with regional filters, scatter plots, trend lines, Pearson correlations, box plots, and a bubble-chart view.</p>
+<p>I combined country-level indicators with beauty-spending estimates and built the R Shiny dashboard. It has region filters, scatter plots with trend lines, Pearson correlations, box plots, and a bubble chart.</p>
 </section>
 <section class="case-section" id="findings" aria-labelledby="findings-title">
 <h2 id="findings-title">Findings and evidence</h2>
-<p>Exploratory analysis suggested higher-income countries generally had higher spending per capita, while lower-income countries often devoted a larger share of household income to beauty spending. Regional differences remained visible.</p>
+<p>Higher-income countries generally spent more per person. Lower-income countries often spent a larger share of household income. Differences between regions were still visible.</p>
 <div class="gallery">
 <figure>
 <a class="chart-link" href="../assets/beauty-income-share.svg" target="_blank" rel="noopener noreferrer" aria-label="Open chart at full size">
 <img src="../assets/beauty-income-share.svg" alt="GDP per capita versus beauty spending as a share of household income across 50 countries" loading="lazy" decoding="async">
 <span class="chart-hint">Open full size ↗</span>
 </a>
-<figcaption>Redrawn from the unchanged repository dataset. Point size represents female labor-force participation.</figcaption>
+<figcaption>Redrawn from the repository dataset. Point size shows female labor-force participation.</figcaption>
 </figure>
 </div>
 </section>
 <section class="case-section explorer" id="explorer" aria-labelledby="explorer-title">
 <h2 id="explorer-title">Explore the data</h2>
-<p>A browser preview using the original 2023 project CSV. The full R Shiny app source is linked below. These are academic project estimates, not current market prices.</p>
+<p>A browser preview that uses the 2023 project CSV. The R Shiny source is linked below. The numbers are estimates from a class project, not current market data.</p>
 <div class="explorer-controls">
 <label for="region">Region</label>
 <select id="region">
@@ -126,7 +126,7 @@
 <div id="scatter">
 </div>
 </div>
-<p class="case-note">Hover over or focus a point for its values. On smaller screens, scroll the chart sideways or use the data table. GDP and per-capita spending use the original CSV units without an unverified currency label.</p>
+<p class="case-note">Hover over or focus a point to see its values. On a small screen, scroll the chart sideways or use the data table. GDP and per-capita spending are shown in the CSV's original units, and I did not add a currency label.</p>
 <details class="data-details">
 <summary>View the selected data</summary>
 <div class="table-scroll" tabindex="0" aria-label="Selected country data">
@@ -154,7 +154,7 @@
 </section>
 <section class="case-section" id="method" aria-labelledby="method-title">
 <h2 id="method-title">A closer look at the method</h2>
-<p>The R Shiny app filters the same country-level dataset before updating its charts and statistics. The code below shows the preserved complete-case check used for the selected correlation.</p>
+<p>The Shiny app filters the dataset first, then updates the charts and statistics. This is the part that checks for complete rows before it computes a correlation.</p>
 <details class="code-evidence">
 <summary>Inspect the R correlation calculation</summary>
 <pre>
@@ -172,13 +172,13 @@ cor(
   plot_data[[input$yvar]][complete_rows]
 )</code>
 </pre>
-<p class="case-note">Excerpt from the public app.R. The browser preview below is a separate implementation using the same project CSV.</p>
+<p class="case-note">Excerpt from app.R. The browser preview on this page is a separate version that uses the same CSV.</p>
 </details>
 </section>
 <section class="case-section" id="scope" aria-labelledby="scope-title">
 <h2 id="scope-title">Data and interpretation</h2>
-<p>The 2023 dataset combines GDP per capita, the Gender Inequality Index, female labor-force participation, and two spending measures. Socioeconomic indicators were drawn from World Bank, UNDP, and ILOSTAT sources. Beauty-spending values were manually compiled from secondary market reports and should be read as project-level estimates.</p>
-<p>The sample is descriptive and does not establish causation or market profitability. Use it to identify questions for further research, then validate local demand, prices, distribution costs, and source comparability before recommending market entry or pricing.</p>
+<p>The 2023 dataset has GDP per capita, the Gender Inequality Index, female labor-force participation, and two spending measures. The indicators come from the World Bank, UNDP, and ILOSTAT. I compiled the beauty-spending numbers by hand from market reports, so treat them as rough estimates.</p>
+<p>This is a descriptive look at 50 countries in one year. It does not show why spending differs between countries.</p>
 </section>
 <section class="case-section" id="materials">
 <h2>Materials</h2>
@@ -222,7 +222,7 @@ cor(
 </div>
 </footer>
 </div>
-<script src="../script.js?v=20261208-capstone" defer>
+<script src="../script.js" defer>
 </script>
 <script src="../explorer.js?v=20261208-capstone" type="module">
 </script>
