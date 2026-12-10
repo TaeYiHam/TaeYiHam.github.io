@@ -1,27 +1,9 @@
 # Tae Yi Ham | Portfolio
 
-Personal portfolio website for **Tae Yi Ham**, a Data Science and Political Science student at The George Washington University.
+My portfolio site: https://taeyiham.github.io
 
-The site highlights selected data analytics and research projects, technical skills, professional experience, and my resume.
+It has my data analytics projects, experience, and resume. It is plain HTML, CSS, and JavaScript hosted on GitHub Pages.
 
-## Featured Projects
+Projects: Higher Education Outcomes (capstone), Global Beauty Spending, Spotify Music Graph, Coca-Cola & Pepsi sentiment, and World Happiness.
 
-- **Higher Education Outcomes Analysis (Capstone)**: R, Python, SQLite; Linear Regression, Lasso, and Random Forest on College Scorecard data, with each R sample checked in SQLite
-- **Global Beauty Spending Analysis**: R, R Shiny, ggplot2, cross-country analysis
-- **Spotify Music Graph Analysis**: Python, Neo4j, Cypher, graph databases
-
-## Built With
-
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-
-## Website
-
-https://taeyiham.github.io
-
-## Connect
-
-- LinkedIn: https://www.linkedin.com/in/taeyi-ham
-- GitHub: https://github.com/TaeYiHam
+LinkedIn: https://www.linkedin.com/in/taeyi-ham
