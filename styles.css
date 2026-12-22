@@ -1717,3 +1717,17 @@ footer {
 .project:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(25,32,28,.08);border-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.project{transition:none}.project:hover{transform:none}}
 @media print{.project:hover{transform:none;box-shadow:none}}
+
+/* quieter home layout */
+.hero h1{font-weight:500;letter-spacing:-.025em}
+.hero .actions{display:none}
+.target-line{font-weight:400}
+.profile-facts dd{font-weight:400;font-size:14px}
+@media (min-width:761px){
+.hero{padding-top:72px;gap:24px 80px;grid-template-columns:minmax(0,1fr) 170px}
+.hero h1{font-size:clamp(40px,4.2vw,54px);margin:0 0 20px}
+.intro{font-size:17px;max-width:560px}
+.portrait img{width:170px;height:226px}
+main#top .section{padding:80px 0}
+main#top .section h2{font-size:clamp(28px,3vw,38px);font-weight:500}
+}
