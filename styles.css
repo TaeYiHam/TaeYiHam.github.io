@@ -1707,3 +1707,13 @@ footer {
 .evidence-table td { font-variant-numeric: tabular-nums; }
 .evidence-table th:not(:first-child), .evidence-table td { white-space: nowrap; }
 @media print { .workflow-details { display: none; } }
+
+/* refinements */
+.target-line{font-size:16px;font-weight:500;line-height:1.5;margin-top:2px}
+.profile-facts dd{font-size:15px;font-weight:500}
+.profile-facts dt{font-size:11px}
+.hero h1{letter-spacing:-.035em}
+.project{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.project:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(25,32,28,.08);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.project{transition:none}.project:hover{transform:none}}
+@media print{.project:hover{transform:none;box-shadow:none}}
